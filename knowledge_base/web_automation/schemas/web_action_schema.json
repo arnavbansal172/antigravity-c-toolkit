@@ -1,0 +1,417 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://randombro.internal/schemas/web_action_schema.json",
+  "title": "DeterministicWebActionSchema",
+  "description": "Formal Draft-07 JSON Schema specification for deterministic browser interaction caching, multi-tier selector cascades, state assertion checkpoints, and e-commerce shopping workflows.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "domain",
+    "platform_name",
+    "anti_bot_tier",
+    "selector_catalog",
+    "workflows"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic versioning of the interaction caching schema (e.g., 1.0.0)."
+    },
+    "domain": {
+      "type": "string",
+      "description": "Target domain hostname scope (e.g., amazon.in)."
+    },
+    "platform_name": {
+      "type": "string",
+      "description": "Human-readable descriptive platform name (e.g., Amazon India)."
+    },
+    "anti_bot_tier": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "hardened"],
+      "description": "Web Application Firewall (WAF) defense classification governing stealth evasion parameters."
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 320,
+      "maximum": 3840,
+      "default": 1280,
+      "description": "Viewport horizontal dimension in pixels for C struct compatibility."
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 240,
+      "maximum": 2160,
+      "default": 800,
+      "description": "Viewport vertical dimension in pixels for C struct compatibility."
+    },
+    "viewport": {
+      "type": "object",
+      "description": "Display viewport configuration for browser automation instances.",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "default": 1280,
+          "description": "Viewport width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "default": 800,
+          "description": "Viewport height in pixels."
+        },
+        "device_scale_factor": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Display pixel ratio (DPR)."
+        },
+        "is_mobile": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the viewport emulates a mobile device."
+        }
+      }
+    },
+    "user_agent_settings": {
+      "type": "object",
+      "description": "Reconciled browser client hints and User-Agent parameters.",
+      "properties": {
+        "user_agent": {
+          "type": "string",
+          "description": "Full desktop User-Agent string."
+        },
+        "accept_language": {
+          "type": "string",
+          "default": "en-US,en;q=0.9",
+          "description": "HTTP Accept-Language request header."
+        },
+        "platform": {
+          "type": "string",
+          "default": "Linux",
+          "description": "Operating system platform indicator."
+        },
+        "sec_ch_ua": {
+          "type": "string",
+          "description": "Serialized Sec-CH-UA brand hints string."
+        },
+        "brands": {
+          "type": "array",
+          "description": "Structured brand and version elements.",
+          "items": {
+            "type": "object",
+            "required": ["brand", "version"],
+            "properties": {
+              "brand": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "description": "Standard parameterized URL routes for catalog search, product detail, and cart navigation.",
+      "properties": {
+        "search_url_template": {
+          "type": "string",
+          "description": "Mustache-parameterized catalog search URL template."
+        },
+        "canonical_pdp_template": {
+          "type": "string",
+          "description": "Mustache-parameterized canonical Product Detail Page (PDP) URL template."
+        },
+        "cart_view_url": {
+          "type": "string",
+          "description": "Direct URL for active shopping cart review and subtotal verification."
+        }
+      }
+    },
+    "search_url_template": {
+      "type": "string",
+      "description": "Top-level route template for catalog search queries."
+    },
+    "canonical_pdp_template": {
+      "type": "string",
+      "description": "Top-level route template for canonical product detail pages."
+    },
+    "cart_view_url": {
+      "type": "string",
+      "description": "Top-level route URL for active shopping cart review."
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Global workflow parameters and mustache replacement keys.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["string", "integer", "number", "boolean"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "default": {},
+          "pattern": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "selector_catalog": {
+      "description": "4-Tier cascading selector catalog providing robust element resolution with graceful fallback.",
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/SelectorEntry"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/SelectorTiers"
+          }
+        }
+      ]
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Collection of deterministic sequential execution workflows.",
+      "items": {
+        "$ref": "#/definitions/Workflow"
+      }
+    }
+  },
+  "definitions": {
+    "SelectorEntry": {
+      "type": "object",
+      "required": ["name", "tier1_id", "tier2_aria", "tier3_css", "tier4_xpath"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique symbolic selector identifier matching step references."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable functional description of the targeted DOM element."
+        },
+        "tier1_id": {
+          "type": "string",
+          "description": "Tier 1: High-specificity stable attributes, data-* attributes, or static element IDs."
+        },
+        "tier2_aria": {
+          "type": "string",
+          "description": "Tier 2: Accessibility ARIA roles, accessible names, or aria-* attributes."
+        },
+        "tier3_css": {
+          "type": "string",
+          "description": "Tier 3: Contextually scoped hierarchical CSS selector path."
+        },
+        "tier4_xpath": {
+          "type": "string",
+          "description": "Tier 4: Structural XPath fallback expression for resilient DOM recovery."
+        }
+      }
+    },
+    "SelectorTiers": {
+      "type": "object",
+      "properties": {
+        "tier1": {
+          "type": "string",
+          "description": "Tier 1 selector shorthand."
+        },
+        "tier2": {
+          "type": "string",
+          "description": "Tier 2 selector shorthand."
+        },
+        "tier3": {
+          "type": "string",
+          "description": "Tier 3 selector shorthand."
+        },
+        "tier4": {
+          "type": "string",
+          "description": "Tier 4 selector shorthand."
+        },
+        "tier1_id": {
+          "type": "string"
+        },
+        "tier2_aria": {
+          "type": "string"
+        },
+        "tier3_css": {
+          "type": "string"
+        },
+        "tier4_xpath": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "Workflow": {
+      "type": "object",
+      "required": ["id", "description", "steps"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique workflow machine identifier."
+        },
+        "description": {
+          "type": "string",
+          "description": "Comprehensive summary of workflow execution intent and boundaries."
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Workflow-scoped parameter overrides and defaults."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Ordered sequence of deterministic browser execution steps.",
+          "items": {
+            "$ref": "#/definitions/ActionStep"
+          }
+        }
+      }
+    },
+    "ActionStep": {
+      "type": "object",
+      "required": ["name", "action"],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based sequential step index."
+        },
+        "name": {
+          "type": "string",
+          "description": "Descriptive step label (e.g., navigate_search, extract_pdp_details)."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "navigate",
+            "click",
+            "fill",
+            "evaluate",
+            "dismiss_optional_modal",
+            "halt_at_safety_gate",
+            "resolve_variable"
+          ],
+          "description": "Discrete browser automation execution primitive."
+        },
+        "url": {
+          "type": "string",
+          "description": "Destination URL with mustache interpolation tokens (e.g., {{search_url_template}})."
+        },
+        "selector": {
+          "type": "string",
+          "description": "Symbolic selector identifier referencing selector_catalog entry."
+        },
+        "fallback_selector": {
+          "type": "string",
+          "description": "Secondary raw selector or catalog reference if primary selector fails."
+        },
+        "value": {
+          "type": "string",
+          "description": "Text value to fill into targeted input element."
+        },
+        "expression": {
+          "type": "string",
+          "description": "JavaScript code snippet executed in CDP isolated world (Page.createIsolatedWorld)."
+        },
+        "output_variable": {
+          "type": "string",
+          "description": "Variable identifier into which evaluation results or resolved data are bound."
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 120000,
+          "default": 10000,
+          "description": "Maximum execution budget for this step in milliseconds."
+        },
+        "optional": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, non-fatal step failure does not abort the workflow (e.g., modal dismissals)."
+        },
+        "retry_policy": {
+          "type": "object",
+          "description": "Transient error recovery and exponential backoff configuration.",
+          "properties": {
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 1
+            },
+            "backoff_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 500
+            },
+            "backoff_multiplier": {
+              "type": "number",
+              "minimum": 1.0,
+              "default": 1.5
+            }
+          }
+        },
+        "checkpoints": {
+          "type": "array",
+          "description": "Deterministic post-condition assertion checkpoints.",
+          "items": {
+            "$ref": "#/definitions/Checkpoint"
+          }
+        }
+      }
+    },
+    "Checkpoint": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "assert_url_contains",
+            "assert_element_exists",
+            "assert_array_min_length",
+            "assert_equals",
+            "assert_not_null"
+          ],
+          "description": "Deterministic assertion operator type."
+        },
+        "target": {
+          "type": "string",
+          "description": "Target selector name or variable identifier evaluated by this assertion."
+        },
+        "expected_str": {
+          "type": "string",
+          "description": "Expected substring or exact string match for URL and content assertions."
+        },
+        "expected_int": {
+          "type": "integer",
+          "description": "Expected integer value or minimum array length threshold."
+        },
+        "expected_bool": {
+          "type": "boolean",
+          "description": "Expected boolean condition state."
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 30000,
+          "default": 5000,
+          "description": "Maximum wait budget for assertion condition to settle in milliseconds."
+        }
+      }
+    }
+  }
+}

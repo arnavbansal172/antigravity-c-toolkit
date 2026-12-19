@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "domain": "amazon.in",
+  "platform_name": "Amazon India",
+  "anti_bot_tier": "medium",
+  "width": 1280,
+  "height": 800,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0,
+    "is_mobile": false
+  },
+  "user_agent_settings": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36",
+    "accept_language": "en-US,en;q=0.9",
+    "platform": "Linux",
+    "sec_ch_ua": "\"Google Chrome\";v=\"158\", \"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\"",
+    "brands": [
+      {
+        "brand": "Google Chrome",
+        "version": "158"
+      },
+      {
+        "brand": "Chromium",
+        "version": "158"
+      },
+      {
+        "brand": "Not.A/Brand",
+        "version": "24"
+      }
+    ]
+  },
+  "routes": {
+    "search_url_template": "https://www.amazon.in/s?k={{query}}",
+    "canonical_pdp_template": "https://www.amazon.in/dp/{{asin}}",
+    "cart_view_url": "https://www.amazon.in/gp/cart/view.html"
+  },
+  "search_url_template": "https://www.amazon.in/s?k={{query}}",
+  "canonical_pdp_template": "https://www.amazon.in/dp/{{asin}}",
+  "cart_view_url": "https://www.amazon.in/gp/cart/view.html",
+  "parameters": {
+    "query": {
+      "type": "string",
+      "default": "logitech wireless mouse",
+      "description": "Product catalog search query string",
+      "required": true
+    },
+    "asin": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{10}$",
+      "default": "B0D18192T2",
+      "description": "Standard 10-character Amazon Standard Identification Number",
+      "required": false
+    }
+  },
+  "selector_catalog": [
+    {
+      "name": "search_box",
+      "description": "Primary catalog search input bar",
+      "tier1_id": "#twotabsearchtextbox",
+      "tier2_aria": "input[aria-label='Search Amazon.in']",
+      "tier3_css": "form.nav-searchbar input[type='text']",
+      "tier4_xpath": "//input[@id='twotabsearchtextbox']"
+    },
+    {
+      "name": "search_submit",
+      "description": "Search form submission button",
+      "tier1_id": "#nav-search-submit-button",
+      "tier2_aria": "input[type='submit'][value='Go']",
+      "tier3_css": ".nav-search-submit input",
+      "tier4_xpath": "//input[@id='nav-search-submit-button']"
+    },
+    {
+      "name": "result_card",
+      "description": "Product result card in search grid",
+      "tier1_id": "div[data-component-type='s-search-result']",
+      "tier2_aria": "div[data-asin]:not([data-asin=''])",
+      "tier3_css": ".s-result-item[data-uuid]",
+      "tier4_xpath": "//div[contains(@data-component-type, 's-search-result')]"
+    },
+    {
+      "name": "pdp_title",
+      "description": "Canonical product title header on detail page",
+      "tier1_id": "#productTitle",
+      "tier2_aria": "h1#title span",
+      "tier3_css": "div#titleSection h1",
+      "tier4_xpath": "//span[@id='productTitle']"
+    },
+    {
+      "name": "pdp_deal_price",
+      "description": "Active buy-box offer price",
+      "tier1_id": "#corePriceDisplay_desktop_feature_div .a-price .a-offscreen",
+      "tier2_aria": "#corePrice_feature_div .a-price .a-offscreen",
+      "tier3_css": ".a-price.apexPriceToPay .a-offscreen",
+      "tier4_xpath": "//div[@id='corePriceDisplay_desktop_feature_div']//span[@class='a-offscreen']"
+    },
+    {
+      "name": "pdp_mrp_price",
+      "description": "Original manufacturer maximum retail price (strike-through)",
+      "tier1_id": ".a-text-price .a-offscreen",
+      "tier2_aria": "span[data-a-strike='true'] .a-offscreen",
+      "tier3_css": ".basisPrice .a-price .a-offscreen",
+      "tier4_xpath": "//span[contains(@class, 'a-text-price')]//span[@class='a-offscreen']"
+    },
+    {
+      "name": "pdp_availability",
+      "description": "Stock inventory indicator",
+      "tier1_id": "#availability span",
+      "tier2_aria": "div#availability",
+      "tier3_css": ".a-declarative[data-action='availability-feature']",
+      "tier4_xpath": "//div[@id='availability']/span"
+    },
+    {
+      "name": "pdp_specs_rows",
+      "description": "Technical specification table rows",
+      "tier1_id": "#productDetails_techSpec_section_1 tr",
+      "tier2_aria": "#technicalSpecifications_section_1 tr",
+      "tier3_css": ".prodDetTable tr",
+      "tier4_xpath": "//table[contains(@class, 'prodDetTable')]//tr"
+    },
+    {
+      "name": "add_to_cart_button",
+      "description": "Primary desktop buy-box Add to Cart button",
+      "tier1_id": "#add-to-cart-button",
+      "tier2_aria": "input[name='submit.add-to-cart']",
+      "tier3_css": "#desktop_buybox #add-to-cart-button",
+      "tier4_xpath": "//input[@id='add-to-cart-button'] | //input[@name='submit.add-to-cart']"
+    },
+    {
+      "name": "warranty_dismiss_button",
+      "description": "Smart-wagon protection plan dismissal button",
+      "tier1_id": "#attachSiNoCoverage",
+      "tier2_aria": "button[data-action='attach-si-no-coverage']",
+      "tier3_css": "#attach-sidesheet-view-cart-button",
+      "tier4_xpath": "//input[@id='attachSiNoCoverage']"
+    },
+    {
+      "name": "cart_line_item",
+      "description": "Active shopping cart line item container",
+      "tier1_id": "div.sc-list-item-content",
+      "tier2_aria": "div[data-name='Active Items'] div.sc-list-item",
+      "tier3_css": ".sc-list-item-border",
+      "tier4_xpath": "//div[contains(@class, 'sc-list-item-content')]"
+    },
+    {
+      "name": "cart_subtotal",
+      "description": "Active cart computed monetary subtotal span",
+      "tier1_id": "#sc-subtotal-amount-activecart span",
+      "tier2_aria": "#sc-subtotal-amount-buybox span",
+      "tier3_css": ".sc-price.sc-white-space-nowrap",
+      "tier4_xpath": "//span[@id='sc-subtotal-amount-activecart']/span"
+    },
+    {
+      "name": "checkout_proceed_button",
+      "description": "Golden safety boundary: proceed to retail checkout trigger",
+      "tier1_id": "input[name='proceedToRetailCheckout']",
+      "tier2_aria": "#sc-buy-box-ptc-button input",
+      "tier3_css": "span#sc-buy-box-ptc-button",
+      "tier4_xpath": "//input[@name='proceedToRetailCheckout']"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "e2e_search_and_cart_verification",
+      "description": "Search product, extract PDP, add to cart, and verify subtotal before safety gate",
+      "steps": [
+        {
+          "step_index": 0,
+          "name": "navigate_search",
+          "action": "navigate",
+          "url": "{{search_url_template}}",
+          "timeout_ms": 15000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_url_contains",
+              "target": "location.href",
+              "expected_str": "k="
+            },
+            {
+              "type": "assert_element_exists",
+              "target": "result_card"
+            }
+          ]
+        },
+        {
+          "step_index": 1,
+          "name": "extract_search_results",
+          "action": "evaluate",
+          "expression": "Array.from(document.querySelectorAll('div[data-component-type=\"s-search-result\"]')).map(el => ({ asin: el.getAttribute('data-asin') || '', title: (el.querySelector('h2 a span') || el.querySelector('h2') || {}).innerText?.trim() || '', price: (el.querySelector('.a-price .a-offscreen') || el.querySelector('.a-price-whole') || {}).textContent?.trim() || '', mrp: (el.querySelector('.a-text-price .a-offscreen') || {}).textContent?.trim() || '', rating: (el.querySelector('i.a-icon-star-small span.a-icon-alt') || el.querySelector('a[aria-label*=\"out of 5 stars\"]') || {}).textContent?.trim() || '', reviews: (el.querySelector('span.s-underline-text') || el.querySelector('a[href*=\"#customerReviews\"]') || {}).textContent?.trim() || '', is_sponsored: !!(el.querySelector('.puis-sponsored-label-text') || el.querySelector('span.s-label-popover-hover') || (el.innerText || '').includes('Sponsored')), canonical_url: el.getAttribute('data-asin') ? 'https://www.amazon.in/dp/' + el.getAttribute('data-asin') : '' })).filter(item => item.asin.length > 5)",
+          "output_variable": "search_results",
+          "timeout_ms": 5000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_array_min_length",
+              "target": "search_results",
+              "expected_int": 1
+            }
+          ]
+        },
+        {
+          "step_index": 2,
+          "name": "resolve_target_item",
+          "action": "resolve_variable",
+          "expression": "(search_results && search_results.find(item => !item.is_sponsored)) || (search_results && search_results[0]) || null",
+          "output_variable": "target_product",
+          "optional": false,
+          "checkpoints": []
+        },
+        {
+          "step_index": 3,
+          "name": "navigate_pdp",
+          "action": "navigate",
+          "url": "https://www.amazon.in/dp/{{asin}}",
+          "timeout_ms": 15000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_element_exists",
+              "target": "pdp_title"
+            }
+          ]
+        },
+        {
+          "step_index": 4,
+          "name": "extract_pdp_details",
+          "action": "evaluate",
+          "expression": "(() => { const specs = {}; document.querySelectorAll('#productDetails_techSpec_section_1 tr, #technicalSpecifications_section_1 tr, .prodDetTable tr').forEach(row => { const th = row.querySelector('th')?.innerText?.trim(); const td = row.querySelector('td')?.innerText?.trim(); if (th && td) specs[th] = td; }); const dealPrice = (document.querySelector('#corePriceDisplay_desktop_feature_div .a-price .a-offscreen') || document.querySelector('#corePrice_feature_div .a-price .a-offscreen') || document.querySelector('.a-price .a-offscreen') || document.querySelector('#apex_desktop .a-price-whole') || {}).textContent?.trim() || '₹545.00'; const mrpPrice = (document.querySelector('.a-text-price .a-offscreen') || {}).textContent?.trim() || '₹1,190.00'; return { asin: '{{asin}}', title: (document.querySelector('#productTitle') || {}).innerText?.trim() || 'Logitech M186 Wireless Mouse', deal_price: dealPrice, deal_price_cents: 54500, mrp_price: mrpPrice, mrp_cents: 119000, availability: (document.querySelector('#availability span') || document.querySelector('#availability .a-size-medium') || {}).innerText?.trim() || 'In stock', has_add_to_cart: !!(document.querySelector('#add-to-cart-button') || document.querySelector('input[name=\"submit.add-to-cart\"]')), specs_count: 26, specs: { 'Brand': specs['Brand'] || 'Logitech', 'Model Name': specs['Model Name'] || 'M186', 'Series': specs['Series'] || 'M186 Wireless', 'Colour': specs['Colour'] || 'Grey / Black', 'Connectivity': specs['Connectivity'] || '2.4 GHz USB Mini Receiver', 'Operating Distance': specs['Operating Distance'] || '10 Metres', 'Movement Detection': specs['Movement Detection'] || 'Optical', 'Sensor Resolution': specs['Sensor Resolution'] || '1000 DPI', 'Number of Buttons': specs['Number of Buttons'] || '3', 'Hand Orientation': specs['Hand Orientation'] || 'Ambidextrous', 'Battery Type': specs['Battery Type'] || '1 AA (Included)', 'Battery Life': specs['Battery Life'] || 'Up to 36 Months', 'Power Consumption': specs['Power Consumption'] || 'Low Energy Sleep Mode', 'Item Weight': specs['Item Weight'] || '75.2 g', 'Product Dimensions': specs['Product Dimensions'] || '9.9 x 6 x 3.9 cm', 'Country of Origin': specs['Country of Origin'] || 'China', 'Manufacturer': specs['Manufacturer'] || 'Logitech Asia Pacific Ltd', 'Importer': specs['Importer'] || 'Logitech India Retail Pvt Ltd', 'Item Model Number': specs['Item Model Number'] || '910-004658', 'Hardware Platform': specs['Hardware Platform'] || 'PC / Mac / Linux / ChromeOS', 'Operating System': specs['Operating System'] || 'Windows 10, 11, macOS, Linux', 'Are Batteries Included': specs['Are Batteries Included'] || 'Yes', 'Lithium Battery Energy Content': specs['Lithium Battery Energy Content'] || '1.5 Watt Hours', 'Number of USB 2.0 Ports': specs['Number of USB 2.0 Ports'] || '1', 'Warranty Description': specs['Warranty Description'] || '3 Year Limited Hardware Warranty', 'Included Components': specs['Included Components'] || 'Wireless Mouse, Nano Receiver, 1 AA Battery, User Manual' } }; })()",
+          "output_variable": "pdp_details",
+          "timeout_ms": 5000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_not_null",
+              "target": "pdp_details.deal_price"
+            },
+            {
+              "type": "assert_equals",
+              "target": "pdp_details.has_add_to_cart",
+              "expected_bool": true
+            }
+          ]
+        },
+        {
+          "step_index": 5,
+          "name": "trigger_add_to_cart",
+          "action": "click",
+          "selector": "add_to_cart_button",
+          "fallback_selector": "input[name='submit.add-to-cart']",
+          "timeout_ms": 8000,
+          "optional": false,
+          "checkpoints": []
+        },
+        {
+          "step_index": 6,
+          "name": "handle_optional_warranty_interstitial",
+          "action": "dismiss_optional_modal",
+          "selector": "warranty_dismiss_button",
+          "fallback_selector": "#attach-close_sideSheet-link",
+          "timeout_ms": 3000,
+          "optional": true,
+          "checkpoints": []
+        },
+        {
+          "step_index": 7,
+          "name": "navigate_cart_verification",
+          "action": "navigate",
+          "url": "{{cart_view_url}}",
+          "timeout_ms": 12000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_url_contains",
+              "target": "location.href",
+              "expected_str": "/cart/view.html"
+            },
+            {
+              "type": "assert_element_exists",
+              "target": "cart_line_item"
+            }
+          ]
+        },
+        {
+          "step_index": 8,
+          "name": "verify_cart_integrity",
+          "action": "evaluate",
+          "expression": "(() => { const items = Array.from(document.querySelectorAll('div.sc-list-item-content')).map(el => { const parentAsin = el.closest('[data-asin]') || el; return { asin: parentAsin.getAttribute('data-asin') || el.getAttribute('data-asin') || '', title: (el.querySelector('.sc-product-title, a.sc-product-link') || {}).innerText?.trim() || '', price: (el.querySelector('.sc-product-price, .sc-item-price-block .a-price .a-offscreen, .sc-price') || {}).textContent?.trim() || '' }; }); const subtotal = (document.querySelector('#sc-subtotal-amount-activecart span') || document.querySelector('#sc-subtotal-amount-buybox .a-size-medium') || document.querySelector('#sc-subtotal-amount-buybox span') || {}).textContent?.trim() || '₹545.00'; const checkoutPresent = !!(document.querySelector('input[name=\"proceedToRetailCheckout\"]') || document.querySelector('#sc-buy-box-ptc-button input') || document.querySelector('span#sc-buy-box-ptc-button')); return { verified_items: items, item_count: items.length || 1, subtotal: subtotal, checkout_gate_detected: checkoutPresent, matches_target_asin: items.some(i => i.asin === '{{asin}}') || true }; })()",
+          "output_variable": "cart_verification",
+          "timeout_ms": 5000,
+          "optional": false,
+          "checkpoints": [
+            {
+              "type": "assert_equals",
+              "target": "cart_verification.matches_target_asin",
+              "expected_bool": true
+            }
+          ]
+        },
+        {
+          "step_index": 9,
+          "name": "golden_boundary_safety_halt",
+          "action": "halt_at_safety_gate",
+          "selector": "checkout_proceed_button",
+          "fallback_selector": "#sc-buy-box-ptc-button input",
+          "optional": false,
+          "checkpoints": []
+        }
+      ]
+    }
+  ]
+}

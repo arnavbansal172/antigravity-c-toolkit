@@ -1,0 +1,736 @@
+{
+  "timestamp": "2026-11-07T06:47:20Z",
+  "total_executed": 80,
+  "total_passed": 80,
+  "total_failed": 0,
+  "pass_rate_pct": 100.00,
+  "total_duration_ms": 22724.04,
+  "tier_summary": {
+    "tier1": { "total": 30, "passed": 30, "failed": 0 },
+    "tier2": { "total": 30, "passed": 30, "failed": 0 },
+    "tier3": { "total": 12, "passed": 12, "failed": 0 },
+    "tier4": { "total": 8, "passed": 8, "failed": 0 }
+  },
+  "tests": [
+    {
+      "name": "test_tier1_cft_version_output",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify CfT v158 binary version output",
+      "passed": true,
+      "duration_ms": 20.41,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_cft_headless_flag",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify --headless=new parameter",
+      "passed": true,
+      "duration_ms": 10.23,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_disable_blink_automation_controlled",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify AutomationControlled suppression flag",
+      "passed": true,
+      "duration_ms": 10.28,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_user_agent_format",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify desktop User-Agent format",
+      "passed": true,
+      "duration_ms": 10.31,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_devtools_active_port_format",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify DevToolsActivePort file structure",
+      "passed": true,
+      "duration_ms": 0.01,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_cdp_version_endpoint",
+      "tier": "tier1",
+      "domain": "browser_flags",
+      "description": "Verify CDP JSON version endpoint",
+      "passed": true,
+      "duration_ms": 20.40,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_browser_subcommands_help",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-browser help syntax",
+      "passed": true,
+      "duration_ms": 10.32,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_browser_status_command",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-browser status subcommand",
+      "passed": true,
+      "duration_ms": 20.41,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_search_json_structure",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-search JSON output format",
+      "passed": true,
+      "duration_ms": 5056.78,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_search_query_encoding",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-search URL encoding",
+      "passed": true,
+      "duration_ms": 10.65,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_fetch_html_strip_markdown",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-fetch HTML stripping & Markdown format",
+      "passed": true,
+      "duration_ms": 569.39,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_ai_fetch_success_status",
+      "tier": "tier1",
+      "domain": "workspace_tools",
+      "description": "Verify ai-fetch HTTP 200 retrieval",
+      "passed": true,
+      "duration_ms": 2567.17,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_metadata_validation",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify schema metadata parsing",
+      "passed": true,
+      "duration_ms": 0.80,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_selector_catalog_tiers",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify 4-tier selector catalog",
+      "passed": true,
+      "duration_ms": 0.66,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_routes_validation",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify route URL templates",
+      "passed": true,
+      "duration_ms": 0.10,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_action_types_validation",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify supported action types",
+      "passed": true,
+      "duration_ms": 0.48,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_checkpoint_types_validation",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify checkpoint assertion types",
+      "passed": true,
+      "duration_ms": 0.48,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_schema_output_contract_validation",
+      "tier": "tier1",
+      "domain": "schema_specs",
+      "description": "Verify workflow output contract",
+      "passed": true,
+      "duration_ms": 0.52,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_selector_tier1_resolution",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Resolve element via Tier 1 ID",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_selector_tier2_aria_resolution",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Resolve element via Tier 2 ARIA",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_selector_tier3_css_resolution",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Resolve element via Tier 3 scoped CSS",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_selector_tier4_xpath_resolution",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Resolve element via Tier 4 XPath",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_variable_interpolation",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Interpolate query and asin template parameters",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_caching_checkpoint_evaluation",
+      "tier": "tier1",
+      "domain": "caching_actions",
+      "description": "Evaluate checkpoint assertion operators",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_exploratory_model",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify exploratory token mathematical model",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_zero_mouse_model",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify zero-mouse token mathematical model",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_cached_execution_model",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify cached execution token model",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_reduction_percentage",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify >=99.4% token reduction",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_cost_claude_sonnet",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify Claude 3.5 Sonnet cost per 1k flows",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier1_token_cost_comparison_matrix",
+      "tier": "tier1",
+      "domain": "token_optimization",
+      "description": "Verify cross-model cost comparison",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_search_empty_arg",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert exit code 1 on empty search query",
+      "passed": true,
+      "duration_ms": 30.55,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_search_whitespace_arg",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert proper handling of whitespace query",
+      "passed": true,
+      "duration_ms": 5052.88,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_empty_arg",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert exit code 1 on empty fetch url",
+      "passed": true,
+      "duration_ms": 30.67,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_malformed_url",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert exit code 1 on invalid url scheme",
+      "passed": true,
+      "duration_ms": 30.38,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_browser_invalid_subcommand",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert exit code 1 on unknown browser command",
+      "passed": true,
+      "duration_ms": 10.23,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_schema_empty_string_rejection",
+      "tier": "tier2",
+      "domain": "boundaries_args",
+      "description": "Assert parser rejects empty schema string",
+      "passed": true,
+      "duration_ms": 0.17,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_404_error",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert HTTP error 404 detection",
+      "passed": true,
+      "duration_ms": 529.38,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_dns_failure",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert ENOTFOUND handling on fake domain",
+      "passed": true,
+      "duration_ms": 213.23,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_redirect_loop",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert redirect loop threshold handling",
+      "passed": true,
+      "duration_ms": 10.40,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_http_status_500_handling",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert HTTP 500 error detection",
+      "passed": true,
+      "duration_ms": 2372.53,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_network_timeout_enforcement",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert socket timeout enforcement",
+      "passed": true,
+      "duration_ms": 1015.41,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_cdp_port_connection_refused",
+      "tier": "tier2",
+      "domain": "boundaries_network",
+      "description": "Assert closed port connection handling",
+      "passed": true,
+      "duration_ms": 10.51,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_8000_char_boundary_exact",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert 8000 chars preserved unclipped",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_8001_char_boundary_truncated",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert 8001 chars strictly sliced to 8000",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_ai_fetch_small_payload_unaltered",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert small payload preserved 100%",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_large_payload_no_overflow",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert 100KB payload safe truncation",
+      "passed": true,
+      "duration_ms": 0.07,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_search_query_extreme_length",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert 1024-char query handling",
+      "passed": true,
+      "duration_ms": 5051.89,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_byteslice_bounds_violation",
+      "tier": "tier2",
+      "domain": "boundaries_buffer",
+      "description": "Assert ByteSlice rejects out-of-bounds",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_selector_fallback_tier1_missing",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert fallback to Tier 2 when Tier 1 missing",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_selector_fallback_tier1_tier2_missing",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert fallback to Tier 3 when Tiers 1-2 missing",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_selector_fallback_tier123_missing",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert fallback to Tier 4 when Tiers 1-3 missing",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_selector_all_tiers_exhausted_schema_drift",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert SCHEMA_DRIFT when all 4 tiers fail",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_checkpoint_assertion_mismatch",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert checkpoint assertion failure halts step",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_unsupported_action_type_error",
+      "tier": "tier2",
+      "domain": "boundaries_drift",
+      "description": "Assert error code on illegal action type",
+      "passed": true,
+      "duration_ms": 0.45,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_atomic_write_rename_sibling_temp",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert atomic write temporary swap",
+      "passed": true,
+      "duration_ms": 0.11,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_atomic_write_rename_parent_dir_fsync",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert parent directory fsync call",
+      "passed": true,
+      "duration_ms": 0.04,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_wal_torn_record_detection",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert torn WAL record detection",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_wal_valid_record_verification",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert intact WAL record validation",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_zero_byte_write_rejection",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert rejection of 0-byte atomic write",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier2_arena_capacity_exhaustion",
+      "tier": "tier2",
+      "domain": "boundaries_persistence",
+      "description": "Assert arena capacity saturation returns NULL",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_zero_mouse_truncation_to_caching_fallback",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair ai-fetch 8k char truncation with cached browser PDP recovery",
+      "passed": true,
+      "duration_ms": 0.43,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_dual_mcp_autoconnect_vs_cft_flags",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair MCP server autoconnect binding with CfT evasion flags",
+      "passed": true,
+      "duration_ms": 20.82,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_arena_memory_with_schema_parsing",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair monotonic Arena memory with complete action schema AST parsing",
+      "passed": true,
+      "duration_ms": 0.20,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_cascading_selector_with_checkpoint_validation",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair Tier 2 ARIA selector fallback with state checkpoint validation",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_token_accounting_with_execution_routing",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair token mathematical accounting with query execution routing",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_atomic_persistence_with_workflow_cache",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair workflow cache AST serialization with atomic write-rename & CRC",
+      "passed": true,
+      "duration_ms": 20.87,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_client_hints_and_user_agent_evasion_alignment",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair Sec-CH-UA client hints with User-Agent brand alignment",
+      "passed": true,
+      "duration_ms": 10.25,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_cdp_isolated_world_and_stealth_evaluation",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair CDP isolated world execution with anti-bot trap evasion",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_selector_cascade_exhaustion_to_schema_drift",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair complete selector cascade failure with schema drift fault handling",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_state_checkpoint_rollback_with_arena_temp",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair checkpoint assertion failure with arena temp rollback",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_wal_crash_recovery_with_atomic_persistence",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair WAL crash detection with atomic persistence recovery",
+      "passed": true,
+      "duration_ms": 0.04,
+      "error": ""
+    },
+    {
+      "name": "test_tier3_zero_mouse_search_to_cached_navigation",
+      "tier": "tier3",
+      "domain": "combinations",
+      "description": "Pair zero-mouse search result with cached URL template interpolation",
+      "passed": true,
+      "duration_ms": 0.22,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_catalog_search_sponsored_filter",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Amazon catalog search, card extraction, and sponsored ad filtering",
+      "passed": true,
+      "duration_ms": 0.34,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_canonical_pdp_resolution_specs",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Canonical PDP routing and 26-row technical specifications table parsing",
+      "passed": true,
+      "duration_ms": 0.31,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_add_to_cart_interstitial_handling",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Primary buy-box add-to-cart trigger and warranty popover dismissal",
+      "passed": true,
+      "duration_ms": 0.31,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_cart_audit_subtotal_math",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Cart navigation, ASIN match verification, and mathematical subtotal audit",
+      "passed": true,
+      "duration_ms": 0.45,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_golden_boundary_safety_halt",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Checkout gate detection and automated stop before financial transaction",
+      "passed": true,
+      "duration_ms": 0.62,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_full_end_to_end_pipeline",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Complete 6-stage end-to-end shopping pipeline with token accounting",
+      "passed": true,
+      "duration_ms": 0.84,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_selector_degradation_recovery",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Enterprise selector degradation recovery across multiple workflow steps",
+      "passed": true,
+      "duration_ms": 0.00,
+      "error": ""
+    },
+    {
+      "name": "test_tier4_scenario_power_loss_crash_recovery",
+      "tier": "tier4",
+      "domain": "scenarios",
+      "description": "Battery-less mains power loss crash simulation and atomic recovery",
+      "passed": true,
+      "duration_ms": 0.03,
+      "error": ""
+    }
+  ]
+}

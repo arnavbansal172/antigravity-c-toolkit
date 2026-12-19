@@ -1,0 +1,412 @@
+# ==============================================================================
+# Web Action Caching & Workflow Specification Schema
+# Hardened Systems C Knowledge Base & Web Automation Subsystem
+# Location: knowledge_base/web_automation/schemas/web_action_schema.yaml
+# Specification: Draft-07 / OpenAPI 3.1 Equivalent Structural Definition
+# ==============================================================================
+
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://randombro.internal/schemas/web_action_schema.yaml"
+title: "DeterministicWebActionSchema"
+description: >
+  Formal YAML specification for deterministic browser interaction caching,
+  multi-tier selector cascades (Tier 1 ID/Data -> Tier 2 ARIA -> Tier 3 CSS -> Tier 4 XPath),
+  state assertion checkpoints, and e-commerce purchase safety gates.
+  Fully aligned with pure C11 zero-heap execution engine (include/web_cache.h)
+  and power-safe atomic write-rename persistence.
+
+type: object
+
+required:
+  - schema_version
+  - domain
+  - platform_name
+  - anti_bot_tier
+  - selector_catalog
+  - workflows
+
+properties:
+  # ----------------------------------------------------------------------------
+  # 1. Metadata & Target Scope
+  # ----------------------------------------------------------------------------
+  schema_version:
+    type: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    description: "Semantic version of the interaction schema (e.g., 1.0.0)."
+    example: "1.0.0"
+
+  domain:
+    type: string
+    description: "Fully Qualified Domain Name (FQDN) scope (e.g., amazon.in)."
+    example: "amazon.in"
+
+  platform_name:
+    type: string
+    description: "Human-readable descriptive platform title (e.g., Amazon India)."
+    example: "Amazon India"
+
+  anti_bot_tier:
+    type: string
+    enum:
+      - low
+      - medium
+      - high
+      - hardened
+    description: "WAF security classification governing stealth evasion policies."
+    example: "medium"
+
+  # Flat viewport fields for pure C struct deserialization
+  width:
+    type: integer
+    minimum: 320
+    maximum: 3840
+    default: 1280
+    description: "Viewport horizontal dimension in pixels."
+    example: 1280
+
+  height:
+    type: integer
+    minimum: 240
+    maximum: 2160
+    default: 800
+    description: "Viewport vertical dimension in pixels."
+    example: 800
+
+  # Structured viewport configuration
+  viewport:
+    type: object
+    description: "Browser window and device emulation viewport settings."
+    properties:
+      width:
+        type: integer
+        default: 1280
+      height:
+        type: integer
+        default: 800
+      device_scale_factor:
+        type: number
+        default: 1.0
+      is_mobile:
+        type: boolean
+        default: false
+
+  # Reconciled browser client hints and stealth user-agent configuration
+  user_agent_settings:
+    type: object
+    description: "Reconciled Sec-CH-UA client hints and desktop User-Agent string."
+    properties:
+      user_agent:
+        type: string
+        example: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36"
+      accept_language:
+        type: string
+        default: "en-US,en;q=0.9"
+      platform:
+        type: string
+        default: "Linux"
+      sec_ch_ua:
+        type: string
+        example: '"Google Chrome";v="158", "Chromium";v="158", "Not.A/Brand";v="24"'
+      brands:
+        type: array
+        items:
+          type: object
+          required:
+            - brand
+            - version
+          properties:
+            brand:
+              type: string
+            version:
+              type: string
+
+  # ----------------------------------------------------------------------------
+  # 2. Parameterized Route Templates
+  # ----------------------------------------------------------------------------
+  routes:
+    type: object
+    description: "Standard route templates for direct zero-latency navigation."
+    properties:
+      search_url_template:
+        type: string
+        description: "Template URL containing {{query}} replacement token."
+        example: "https://www.amazon.in/s?k={{query}}"
+      canonical_pdp_template:
+        type: string
+        description: "Canonical Product Detail Page template with {{asin}} token."
+        example: "https://www.amazon.in/dp/{{asin}}"
+      cart_view_url:
+        type: string
+        description: "Direct URL for active shopping cart review and audit."
+        example: "https://www.amazon.in/gp/cart/view.html"
+
+  # Top-level route accessors for flat C parser compatibility
+  search_url_template:
+    type: string
+    example: "https://www.amazon.in/s?k={{query}}"
+  canonical_pdp_template:
+    type: string
+    example: "https://www.amazon.in/dp/{{asin}}"
+  cart_view_url:
+    type: string
+    example: "https://www.amazon.in/gp/cart/view.html"
+
+  # ----------------------------------------------------------------------------
+  # 3. Dynamic Template Parameters
+  # ----------------------------------------------------------------------------
+  parameters:
+    type: object
+    description: "Input parameter definitions with default values and validation rules."
+    additionalProperties:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum: [string, integer, number, boolean]
+        description:
+          type: string
+        default: {}
+        pattern:
+          type: string
+        required:
+          type: boolean
+
+  # ----------------------------------------------------------------------------
+  # 4. 4-Tier Cascading Selector Catalog
+  # ----------------------------------------------------------------------------
+  selector_catalog:
+    description: >
+      4-tier selector catalog definition. Supports sequential fallback resolution:
+      Tier 1 (Stable ID / data-* attribute) ->
+      Tier 2 (Accessibility ARIA role / label) ->
+      Tier 3 (Contextually scoped hierarchical CSS) ->
+      Tier 4 (Structural XPath fallback).
+    oneOf:
+      - type: array
+        minItems: 1
+        items:
+          $ref: "#/definitions/SelectorEntry"
+      - type: object
+        additionalProperties:
+          $ref: "#/definitions/SelectorTiers"
+
+  # ----------------------------------------------------------------------------
+  # 5. Deterministic Workflows & Action Sequences
+  # ----------------------------------------------------------------------------
+  workflows:
+    type: array
+    minItems: 1
+    description: "List of reusable deterministic automation workflows."
+    items:
+      $ref: "#/definitions/Workflow"
+
+# ==============================================================================
+# Model Definitions
+# ==============================================================================
+definitions:
+  SelectorEntry:
+    type: object
+    description: "Single catalog selector with all 4 fallback tiers fully defined."
+    required:
+      - name
+      - tier1_id
+      - tier2_aria
+      - tier3_css
+      - tier4_xpath
+    properties:
+      name:
+        type: string
+        description: "Symbolic element identifier referenced by workflow steps."
+        example: "search_box"
+      description:
+        type: string
+        description: "DOM element purpose and placement description."
+        example: "Primary catalog search input bar"
+      tier1_id:
+        type: string
+        description: "Tier 1: High-specificity stable attributes, data-* attributes, or static IDs."
+        example: "#twotabsearchtextbox"
+      tier2_aria:
+        type: string
+        description: "Tier 2: Accessibility ARIA roles, accessible names, or aria-* attributes."
+        example: "input[aria-label='Search Amazon.in']"
+      tier3_css:
+        type: string
+        description: "Tier 3: Contextually scoped hierarchical CSS selector path."
+        example: "form.nav-searchbar input[type='text']"
+      tier4_xpath:
+        type: string
+        description: "Tier 4: Structural XPath expression for deep DOM recovery."
+        example: "//input[@id='twotabsearchtextbox']"
+
+  SelectorTiers:
+    type: object
+    description: "Object-mapped selector definition supporting tier shorthands."
+    properties:
+      tier1:
+        type: string
+      tier2:
+        type: string
+      tier3:
+        type: string
+      tier4:
+        type: string
+      tier1_id:
+        type: string
+      tier2_aria:
+        type: string
+      tier3_css:
+        type: string
+      tier4_xpath:
+        type: string
+      description:
+        type: string
+
+  Workflow:
+    type: object
+    description: "A complete deterministic execution workflow consisting of sequential action steps."
+    required:
+      - id
+      - description
+      - steps
+    properties:
+      id:
+        type: string
+        description: "Machine identifier for workflow dispatch."
+        example: "e2e_search_and_cart_verification"
+      description:
+        type: string
+        description: "Human-readable intent, execution funnel, and safety boundaries."
+        example: "Search product, extract PDP, add to cart, and verify subtotal before safety gate"
+      parameters:
+        type: object
+        description: "Workflow-scoped parameter overrides."
+      steps:
+        type: array
+        minItems: 1
+        description: "Ordered array of atomic browser actions."
+        items:
+          $ref: "#/definitions/ActionStep"
+
+  ActionStep:
+    type: object
+    description: "Atomic browser automation action primitive."
+    required:
+      - name
+      - action
+    properties:
+      step_index:
+        type: integer
+        minimum: 0
+        description: "Zero-based step index."
+        example: 0
+      name:
+        type: string
+        description: "Unique step identifier."
+        example: "navigate_search"
+      action:
+        type: string
+        enum:
+          - navigate
+          - click
+          - fill
+          - evaluate
+          - dismiss_optional_modal
+          - halt_at_safety_gate
+          - resolve_variable
+        description: "Deterministic action primitive code."
+        example: "navigate"
+      url:
+        type: string
+        description: "Target URL template with mustache variable replacement."
+        example: "{{search_url_template}}"
+      selector:
+        type: string
+        description: "Catalog selector name matching selector_catalog."
+        example: "add_to_cart_button"
+      fallback_selector:
+        type: string
+        description: "Secondary raw selector string if catalog entry fails."
+        example: "input[name='submit.add-to-cart']"
+      value:
+        type: string
+        description: "Text value to enter for 'fill' actions."
+      expression:
+        type: string
+        description: "JavaScript expression evaluated within CDP isolated world."
+        example: "() => document.querySelector('#productTitle')?.innerText.trim()"
+      output_variable:
+        type: string
+        description: "Context variable name receiving evaluation output."
+        example: "pdp_details"
+      timeout_ms:
+        type: integer
+        minimum: 100
+        maximum: 120000
+        default: 10000
+        description: "Maximum step execution duration in milliseconds."
+        example: 15000
+      optional:
+        type: boolean
+        default: false
+        description: "Whether failure of this step is non-fatal (e.g., dismiss optional modal)."
+        example: false
+      retry_policy:
+        type: object
+        properties:
+          max_retries:
+            type: integer
+            default: 1
+          backoff_ms:
+            type: integer
+            default: 500
+          backoff_multiplier:
+            type: number
+            default: 1.5
+      checkpoints:
+        type: array
+        description: "Post-condition assertion checks verifying step state."
+        items:
+          $ref: "#/definitions/Checkpoint"
+
+  Checkpoint:
+    type: object
+    description: "State assertion checkpoint verifying DOM, URL, or data state."
+    required:
+      - type
+    properties:
+      type:
+        type: string
+        enum:
+          - assert_url_contains
+          - assert_element_exists
+          - assert_array_min_length
+          - assert_equals
+          - assert_not_null
+        description: "Assertion operator type."
+        example: "assert_url_contains"
+      target:
+        type: string
+        description: "Target variable path, DOM selector, or location property."
+        example: "location.href"
+      expected_str:
+        type: string
+        description: "Expected string content or substring."
+        example: "k="
+      expected_int:
+        type: integer
+        description: "Expected integer value or minimum length."
+        example: 1
+      expected_bool:
+        type: boolean
+        description: "Expected boolean condition."
+        example: true
+      timeout_ms:
+        type: integer
+        minimum: 100
+        maximum: 30000
+        default: 5000
+        description: "Assertion timeout in milliseconds."
+        example: 5000
