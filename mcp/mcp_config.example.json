@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "-e",
+        "$HOME/.local/bin/google-chrome",
+        "--headless",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "github": {
+      "args": [
+        "stdio",
+        "--toolsets=context,repos,git,issues,pull_requests,actions,gists,labels,users,orgs"
+      ],
+      "command": "$HOME/.local/bin/github-mcp-server",
+      "disabled": false
+    },
+    "openttd": {
+      "command": "$HOME/.local/bin/openttd-mcp",
+      "disabled": false
+    },
+    "playwright": {
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--executable-path",
+        "$HOME/.local/bin/google-chrome"
+      ],
+      "command": "npx",
+      "disabled": false
+    }
+  }
+}
